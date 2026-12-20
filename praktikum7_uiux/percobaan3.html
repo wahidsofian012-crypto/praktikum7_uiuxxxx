@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 3 | Mengubah DOM</title>
+  <link rel="stylesheet" href="css/praktikum7.css">
+</head>
+<body>
+  <main class="card">
+    <a class="back-link" href="index.html">← Daftar percobaan</a>
+    <p class="eyebrow">Percobaan 3 · DOM</p>
+    <h1 id="judul">Selamat Datang</h1>
+    <p class="intro">Klik tombol untuk mengubah teks dan warna judul melalui DOM.</p>
+    <button id="ubahTampilan" type="button">Ubah Tampilan</button>
+  </main>
+  <script>
+    function ubahTampilan() {
+      const judul = document.getElementById("judul");
+      judul.textContent = "Belajar DOM JavaScript";
+      judul.style.color = "blue";
+    }
+
+    document.getElementById("ubahTampilan")
+      .addEventListener("click", ubahTampilan);
+  </script>
+</body>
+</html>

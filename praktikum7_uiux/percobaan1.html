@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 1 | Function Sederhana</title>
+  <link rel="stylesheet" href="css/praktikum7.css">
+</head>
+<body>
+  <main class="card">
+    <a class="back-link" href="index.html">← Daftar percobaan</a>
+    <p class="eyebrow">Percobaan 1 · Function sederhana</p>
+    <h1>Menampilkan salam</h1>
+    <p class="intro">Klik tombol untuk memanggil function dan menampilkan salam.</p>
+    <button id="tampilSalam" type="button">Tampilkan Salam</button>
+  </main>
+  <script>
+    function salam() {
+      alert("Selamat belajar JavaScript!");
+    }
+
+    document.getElementById("tampilSalam").addEventListener("click", salam);
+  </script>
+</body>
+</html>

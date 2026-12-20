@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 2 | Parameter dan Return</title>
+  <link rel="stylesheet" href="css/praktikum7.css">
+</head>
+<body>
+  <main class="card">
+    <a class="back-link" href="index.html">← Daftar percobaan</a>
+    <p class="eyebrow">Percobaan 2 · Function dengan parameter</p>
+    <h1>Menghitung luas persegi panjang</h1>
+    <p class="intro">Function menerima panjang dan lebar, lalu mengembalikan hasil perkaliannya.</p>
+    <p class="result" id="hasilLuas" aria-live="polite"></p>
+  </main>
+  <script>
+    function hitungLuas(panjang, lebar) {
+      return panjang * lebar;
+    }
+
+    const luas = hitungLuas(8, 5);
+    document.getElementById("hasilLuas").textContent =
+      "Luas persegi panjang = " + luas;
+  </script>
+</body>
+</html>

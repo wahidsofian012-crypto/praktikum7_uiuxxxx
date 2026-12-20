@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 5 | Daftar Mahasiswa</title>
+  <link rel="stylesheet" href="css/praktikum7.css">
+</head>
+<body>
+  <main class="card">
+    <a class="back-link" href="index.html">← Daftar percobaan</a>
+    <p class="eyebrow">Percobaan 5 · Manipulasi daftar</p>
+    <h1>Daftar mahasiswa</h1>
+    <p class="intro">Tambahkan nama ke daftar, lalu hapus nama melalui tombol di sampingnya.</p>
+    <form id="formMahasiswa" novalidate>
+      <div class="field">
+        <label for="namaMahasiswa">Nama mahasiswa</label>
+        <input id="namaMahasiswa" type="text" autocomplete="name" placeholder="Contoh: Andi">
+      </div>
+      <button type="submit">Tambah</button>
+      <p class="feedback" id="pesan" role="alert" aria-live="assertive"></p>
+    </form>
+    <ul class="student-list" id="daftarMahasiswa" aria-label="Daftar mahasiswa"></ul>
+  </main>
+  <script>
+    const formMahasiswa = document.getElementById("formMahasiswa");
+    const inputNama = document.getElementById("namaMahasiswa");
+    const pesan = document.getElementById("pesan");
+    const daftarMahasiswa = document.getElementById("daftarMahasiswa");
+
+    function tambahMahasiswa(event) {
+      event.preventDefault();
+      pesan.textContent = "";
+      pesan.classList.remove("error");
+
+      const nama = inputNama.value.trim();
+      if (nama === "") {
+        pesan.textContent = "Nama wajib diisi.";
+        pesan.classList.add("error");
+        inputNama.focus();
+        return;
+      }
+
+      const item = document.createElement("li");
+      const labelNama = document.createElement("span");
+      const tombolHapus = document.createElement("button");
+
+      labelNama.textContent = nama;
+      tombolHapus.type = "button";
+      tombolHapus.textContent = "Hapus";
+      tombolHapus.setAttribute("aria-label", "Hapus " + nama);
+      tombolHapus.addEventListener("click", () => item.remove());
+
+      item.appendChild(labelNama);
+      item.appendChild(tombolHapus);
+      daftarMahasiswa.appendChild(item);
+
+      inputNama.value = "";
+      inputNama.focus();
+    }
+
+    formMahasiswa.addEventListener("submit", tambahMahasiswa);
+  </script>
+</body>
+</html>

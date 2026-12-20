@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172033;
+  background: #f2f6fc;
+  --blue: #2457d6;
+  --muted: #64748b;
+  --border: #dce4f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 18px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(73, 125, 232, .13), transparent 34rem),
+    radial-gradient(ellipse at 92% 92%, rgba(66, 177, 174, .12), transparent 30rem),
+    #f2f6fc;
+}
+
+.card {
+  width: min(100%, 680px);
+  padding: clamp(24px, 6vw, 40px);
+  border: 1px solid rgba(220, 228, 240, .9);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(34, 57, 98, .12);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #14213d;
+  font-size: clamp(1.7rem, 5vw, 2.15rem);
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 12px 0 28px;
+  color: var(--muted);
+  font-size: .96rem;
+  line-height: 1.65;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-list a {
+  display: flex;
+  min-height: 70px;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fbfcff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.lesson-list a:hover {
+  transform: translateY(-2px);
+  border-color: #9bb6ee;
+  box-shadow: 0 8px 18px rgba(36, 87, 214, .08);
+}
+
+.lesson-list a:focus-visible,
+.back-link:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, .35);
+  outline-offset: 3px;
+}
+
+.lesson-number {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: #eaf0ff;
+  color: var(--blue);
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.lesson-list a > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+}
+
+.lesson-list strong {
+  font-size: .93rem;
+}
+
+.lesson-list small {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.arrow {
+  margin-left: auto;
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.final-lesson {
+  border-color: #cfe7dc !important;
+  background: #f5fbf7 !important;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--blue);
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #29364d;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcff;
+  color: #172033;
+  font: inherit;
+}
+
+input:focus {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(36, 87, 214, .12);
+}
+
+button {
+  min-height: 45px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #1d49b6;
+}
+
+.hint {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.feedback {
+  min-height: 24px;
+  margin: 14px 0 0;
+  color: #17613e;
+  font-size: .9rem;
+}
+
+.feedback.error {
+  color: #b42318;
+}
+
+.result {
+  margin: 14px 0 0;
+  padding: 14px;
+  border: 1px solid #cfe7dc;
+  border-radius: 11px;
+  background: #f0faf5;
+  color: #17613e;
+  font-weight: 700;
+}
+
+.result:empty {
+  display: none;
+}
+
+.student-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.student-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcff;
+}
+
+.student-list button {
+  min-height: 36px;
+  padding: 7px 11px;
+  background: #fff0ef;
+  color: #b42318;
+}
+
+.student-list button:hover {
+  background: #ffdfdc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

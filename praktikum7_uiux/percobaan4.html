@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percobaan 4 | Membaca Input</title>
+  <link rel="stylesheet" href="css/praktikum7.css">
+</head>
+<body>
+  <main class="card">
+    <a class="back-link" href="index.html">← Daftar percobaan</a>
+    <p class="eyebrow">Percobaan 4 · Input dan event</p>
+    <h1>Form sapaan</h1>
+    <p class="intro">Ketik nama untuk melihat sapaan yang diperbarui saat Anda mengetik.</p>
+    <div class="field">
+      <label for="nama">Nama</label>
+      <input id="nama" type="text" autocomplete="given-name" placeholder="Ketik nama">
+    </div>
+    <p class="feedback" id="pesan" aria-live="polite">Silakan isi nama.</p>
+  </main>
+  <script>
+    const inputNama = document.getElementById("nama");
+    const pesan = document.getElementById("pesan");
+
+    function tampilkanSapaan() {
+      const nama = inputNama.value.trim();
+      pesan.textContent = nama === "" ? "Silakan isi nama." : "Halo, " + nama + "!";
+    }
+
+    inputNama.addEventListener("input", tampilkanSapaan);
+  </script>
+</body>
+</html>

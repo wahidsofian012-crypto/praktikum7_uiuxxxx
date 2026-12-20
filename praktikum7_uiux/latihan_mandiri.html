@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Form penilaian mahasiswa - Praktikum 7 JavaScript, DOM, dan Event">
+  <title>Form Penilaian Mahasiswa | Praktikum 7</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #172033;
+      background: #f2f6fc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --blue: #2457d6;
+      --muted: #64748b;
+      --border: #dce4f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(73, 125, 232, 0.13), transparent 34rem),
+        radial-gradient(ellipse at 92% 92%, rgba(66, 177, 174, 0.12), transparent 30rem),
+        #f2f6fc;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      padding: clamp(24px, 6vw, 40px);
+      border: 1px solid rgba(220, 228, 240, 0.9);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(34, 57, 98, 0.12);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #14213d;
+      font-size: clamp(1.7rem, 5vw, 2.15rem);
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    .intro {
+      margin: 12px 0 28px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #29364d;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: #fbfcff;
+      color: #172033;
+      font: inherit;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    input::placeholder {
+      color: #9aa6b8;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.12);
+    }
+
+    .hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    button {
+      width: 100%;
+      min-height: 51px;
+      margin-top: 5px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(110deg, #2457d6, #3979e8);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      box-shadow: 0 9px 18px rgba(36, 87, 214, 0.2);
+      transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 12px 22px rgba(36, 87, 214, 0.25);
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(36, 87, 214, 0.35);
+      outline-offset: 3px;
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .feedback {
+      min-height: 24px;
+      margin: 16px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .feedback.error {
+      color: #b42318;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 15px 16px;
+      border: 1px solid #cfe7dc;
+      border-radius: 12px;
+      background: #f0faf5;
+      color: #17613e;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .result:empty {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Praktikum 7 · JavaScript</p>
+    <h1>Form Penilaian Mahasiswa</h1>
+    <p class="intro">Masukkan nama mahasiswa dan nilai untuk melihat status kelulusannya. Nilai yang diperbolehkan adalah 0 sampai 100.</p>
+
+    <form id="formPenilaian" novalidate>
+      <div class="field">
+        <label for="nama">Nama mahasiswa</label>
+        <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Andi" aria-describedby="pesan" required>
+      </div>
+
+      <div class="field">
+        <label for="nilai">Nilai</label>
+        <input id="nilai" name="nilai" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="0–100" aria-describedby="petunjukNilai pesan" required>
+        <p class="hint" id="petunjukNilai">Nilai minimal 60 untuk dinyatakan lulus.</p>
+      </div>
+
+      <button id="prosesNilai" type="submit">Proses Nilai</button>
+      <p class="feedback" id="pesan" role="alert" aria-live="assertive"></p>
+      <p class="result" id="hasil" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const formPenilaian = document.getElementById("formPenilaian");
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const pesan = document.getElementById("pesan");
+    const hasil = document.getElementById("hasil");
+    const tombolProses = document.getElementById("prosesNilai");
+
+    function tentukanStatus(nilai) {
+      return nilai >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+    function prosesNilai(event) {
+      event.preventDefault();
+      pesan.textContent = "";
+      pesan.classList.remove("error");
+      hasil.textContent = "";
+
+      const nama = inputNama.value.trim();
+      const nilaiInput = inputNilai.value.trim();
+
+      if (nama === "") {
+        pesan.textContent = "Nama wajib diisi.";
+        pesan.classList.add("error");
+        inputNama.focus();
+        return;
+      }
+
+      if (nilaiInput === "") {
+        pesan.textContent = "Nilai wajib diisi.";
+        pesan.classList.add("error");
+        inputNilai.focus();
+        return;
+      }
+
+      const nilai = Number(nilaiInput);
+      if (!Number.isFinite(nilai) || nilai < 0 || nilai > 100) {
+        pesan.textContent = "Nilai harus berada pada rentang 0–100.";
+        pesan.classList.add("error");
+        inputNilai.focus();
+        return;
+      }
+
+      hasil.textContent = `${nama} — ${nilai} — ${tentukanStatus(nilai)}`;
+    }
+
+    tombolProses.addEventListener("click", prosesNilai);
+    formPenilaian.addEventListener("submit", prosesNilai);
+    formPenilaian.addEventListener("input", () => {
+      pesan.textContent = "";
+      pesan.classList.remove("error");
+      hasil.textContent = "";
+    });
+  </script>
+</body>
+</html>
